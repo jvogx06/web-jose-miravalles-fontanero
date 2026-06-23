@@ -31,16 +31,26 @@
   --texto: #16242E;
   --texto-suave: #4A5A66;
 
+  /* Tipografía:
+     --fuente-display -> Fraunces (serif editorial elegante) para titulares
+     --fuente-titulo  -> Sora (sans con carácter) para botones, logo, números
+     --fuente-cuerpo  -> Inter (legible) para el texto corrido */
+  --fuente-display: "Fraunces", Georgia, "Times New Roman", serif;
   --fuente-titulo: "Sora", system-ui, sans-serif;
   --fuente-cuerpo: "Inter", system-ui, sans-serif;
 
-  --radio: 14px;
-  --radio-sm: 10px;
-  --sombra-suave: 0 6px 24px rgba(11, 42, 69, 0.08);
-  --sombra-media: 0 14px 40px rgba(11, 42, 69, 0.14);
+  --radio: 16px;
+  --radio-sm: 11px;
+  --radio-lg: 24px;
+  --sombra-suave: 0 8px 28px rgba(11, 42, 69, 0.07);
+  --sombra-media: 0 22px 55px rgba(11, 42, 69, 0.13);
+  --sombra-fuerte: 0 32px 70px rgba(11, 42, 69, 0.20);
+
+  /* Curva de animación suave y elegante (ease-out refinado) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --ancho-max: 1180px;
-  --header-altura: 76px;
+  --header-altura: 78px;
 }
 
 /* -------------------------------------------------------------------------
@@ -63,24 +73,36 @@ body {
   font-family: var(--fuente-cuerpo);
   color: var(--texto);
   background: var(--blanco);
-  line-height: 1.65;
+  line-height: 1.7;
   font-size: 1.05rem;
+  letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
+  font-optical-sizing: auto;
   color: var(--azul-profundo);
-  line-height: 1.15;
+  line-height: 1.12;
   margin: 0 0 0.4em;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance; /* evita líneas huérfanas en titulares */
 }
 
-h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
-h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); }
-h3 { font-size: 1.25rem; }
+h1 { font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.04; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.35rem; letter-spacing: -0.01em; }
+
+/* Palabra/frase acentuada dentro de un titular: cursiva elegante */
+.acento {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--aqua-claro);
+}
 
 p { margin: 0 0 1rem; color: var(--texto-suave); }
 
@@ -107,26 +129,41 @@ img { max-width: 100%; display: block; }
 }
 
 .seccion {
-  padding-block: clamp(56px, 8vw, 100px);
+  padding-block: clamp(64px, 9vw, 122px);
 }
 
 .seccion--alt { background: var(--neutro-claro); }
 
 .seccion__intro {
-  max-width: 680px;
-  margin-bottom: 48px;
+  max-width: 700px;
+  margin-bottom: 54px;
+}
+.seccion__intro p {
+  font-size: 1.14rem;
+  line-height: 1.65;
 }
 
 .etiqueta {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--fuente-titulo);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--azul-agua);
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
+/* Pequeña línea decorativa delante de la etiqueta */
+.etiqueta::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cobre), var(--aqua-claro));
+  border-radius: 2px;
+}
+.texto-centro .etiqueta::before { display: none; }
 
 .texto-centro { text-align: center; }
 .texto-centro .seccion__intro { margin-inline: auto; }
@@ -146,6 +183,7 @@ img { max-width: 100%; display: block; }
    4. BOTONES
    ------------------------------------------------------------------------- */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -153,32 +191,47 @@ img { max-width: 100%; display: block; }
   font-family: var(--fuente-titulo);
   font-weight: 600;
   font-size: 1rem;
-  padding: 14px 26px;
+  letter-spacing: 0.005em;
+  padding: 15px 28px;
   border-radius: var(--radio-sm);
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease),
+              background 0.28s var(--ease), border-color 0.28s var(--ease), color 0.28s var(--ease);
   text-decoration: none;
   line-height: 1;
+  overflow: hidden;
 }
-.btn:hover { text-decoration: none; transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
-.btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+/* Brillo sutil que recorre el botón al pasar el ratón */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease);
+}
+.btn:hover::after { transform: translateX(120%); }
+.btn:hover { text-decoration: none; transform: translateY(-3px); }
+.btn:active { transform: translateY(-1px); }
+.btn svg { width: 20px; height: 20px; flex-shrink: 0; position: relative; z-index: 1; }
+.btn > * { position: relative; z-index: 1; }
 
-/* CTA principal: cobre cálido */
+/* CTA principal: cobre cálido con degradado sutil */
 .btn--cta {
-  background: var(--cobre);
+  background: linear-gradient(135deg, #ED7E3B 0%, var(--cobre) 55%, var(--cobre-oscuro) 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(224, 113, 47, 0.32);
+  box-shadow: 0 10px 24px rgba(224, 113, 47, 0.34);
 }
-.btn--cta:hover { background: var(--cobre-oscuro); box-shadow: 0 12px 26px rgba(224, 113, 47, 0.4); }
+.btn--cta:hover { box-shadow: 0 16px 34px rgba(224, 113, 47, 0.44); }
 
 /* Botón principal azul */
 .btn--azul {
-  background: var(--azul-agua);
+  background: linear-gradient(135deg, var(--aqua-claro), var(--azul-agua));
   color: #fff;
+  box-shadow: 0 10px 24px rgba(27, 127, 168, 0.28);
 }
-.btn--azul:hover { background: var(--azul-profundo); }
+.btn--azul:hover { box-shadow: 0 16px 34px rgba(27, 127, 168, 0.4); }
 
 /* Botón con contorno */
 .btn--linea {
@@ -343,10 +396,11 @@ img { max-width: 100%; display: block; }
 
 .hero h1 { color: #fff; }
 .hero__sub {
-  font-size: 1.18rem;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 520px;
-  margin-bottom: 30px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 530px;
+  margin-bottom: 32px;
 }
 
 .hero__marca {
@@ -456,29 +510,46 @@ img { max-width: 100%; display: block; }
   gap: 24px;
 }
 .tarjeta-servicio {
+  position: relative;
   background: #fff;
   border: 1px solid var(--neutro-medio);
   border-radius: var(--radio);
-  padding: 30px 26px;
+  padding: 34px 30px;
   box-shadow: var(--sombra-suave);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+/* Línea de acento que crece en el borde superior al pasar el ratón */
+.tarjeta-servicio::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cobre), var(--aqua-claro));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
 }
 .tarjeta-servicio:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px);
   box-shadow: var(--sombra-media);
-  border-color: var(--aqua-claro);
+  border-color: transparent;
 }
+.tarjeta-servicio:hover::before { transform: scaleX(1); }
 .tarjeta-servicio__icono {
-  width: 56px; height: 56px;
+  width: 60px; height: 60px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 14px;
   background: linear-gradient(150deg, var(--aqua-claro), var(--azul-agua));
-  margin-bottom: 18px;
+  box-shadow: 0 10px 22px rgba(27, 127, 168, 0.28);
+  margin-bottom: 22px;
+  transition: transform 0.4s var(--ease);
 }
+.tarjeta-servicio:hover .tarjeta-servicio__icono { transform: scale(1.06) rotate(-3deg); }
 .tarjeta-servicio__icono svg { width: 30px; height: 30px; color: #fff; }
-.tarjeta-servicio h3 { margin-bottom: 8px; }
-.tarjeta-servicio p { margin: 0; font-size: 0.98rem; }
+.tarjeta-servicio h3 { margin-bottom: 10px; }
+.tarjeta-servicio p { margin: 0; font-size: 0.99rem; }
 
 /* -------------------------------------------------------------------------
    9. POR QUÉ ELEGIRME
@@ -732,7 +803,15 @@ img { max-width: 100%; display: block; }
 }
 .resena__estrellas { display: flex; gap: 3px; margin-bottom: 14px; color: #f5a623; }
 .resena__estrellas svg { width: 20px; height: 20px; }
-.resena__texto { font-style: italic; color: var(--texto); margin-bottom: 18px; flex-grow: 1; }
+.resena__texto {
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--azul-profundo);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
 .resena__autor { display: flex; align-items: center; gap: 12px; }
 .resena__avatar {
   width: 42px; height: 42px;
@@ -872,14 +951,43 @@ img { max-width: 100%; display: block; }
    ------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(34px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
   will-change: opacity, transform;
 }
 .reveal.visible {
   opacity: 1;
   transform: none;
 }
+
+/* Aparición escalonada (stagger) de los elementos de una misma rejilla,
+   para que entren en cascada en lugar de todos a la vez */
+.rejilla-servicios .reveal:nth-child(3n+2) { transition-delay: 0.09s; }
+.rejilla-servicios .reveal:nth-child(3n+3) { transition-delay: 0.18s; }
+.razones .reveal:nth-child(2) { transition-delay: 0.08s; }
+.razones .reveal:nth-child(3) { transition-delay: 0.16s; }
+.razones .reveal:nth-child(4) { transition-delay: 0.24s; }
+.rejilla-resenas .reveal:nth-child(2) { transition-delay: 0.1s; }
+.rejilla-resenas .reveal:nth-child(3) { transition-delay: 0.2s; }
+
+/* -------------------------------------------------------------------------
+   17b. ENTRADA DEL HERO AL CARGAR LA PÁGINA
+   Animación suave de aparición en cascada (respeta reduced-motion abajo).
+   ------------------------------------------------------------------------- */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(34px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.hero__marca  { animation: subir 0.8s var(--ease) both; }
+.hero h1      { animation: subir 0.8s 0.1s var(--ease) both; }
+.hero__sub    { animation: subir 0.8s 0.2s var(--ease) both; }
+.hero__botones{ animation: subir 0.8s 0.3s var(--ease) both; }
+.hero__datos  { animation: subir 0.8s 0.4s var(--ease) both; }
+.hero__visual { animation: aparecer 1.1s 0.25s var(--ease) both; }
 
 /* -------------------------------------------------------------------------
    18. RESPONSIVE
