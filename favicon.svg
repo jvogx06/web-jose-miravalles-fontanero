@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Icono fontanería: gota de agua y llave inglesa">
+  <!-- Fondo redondeado azul profundo -->
+  <rect width="64" height="64" rx="14" fill="#0B2A45"/>
+  <!-- Gota de agua (azul agua) -->
+  <path d="M32 12c6 8 11 13 11 19a11 11 0 0 1-22 0c0-6 5-11 11-19z" fill="#2FA8C9"/>
+  <!-- Brillo de la gota -->
+  <path d="M27 30a5 5 0 0 0 3 6" fill="none" stroke="#BfeBf5" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Pequeña llave/tubería en cobre cruzando la base -->
+  <rect x="14" y="46" width="36" height="5" rx="2.5" fill="#E0712F"/>
+</svg>
